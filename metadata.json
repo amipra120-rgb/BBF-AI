@@ -1,0 +1,6 @@
+{
+  "name": "BBF POS",
+  "description": "BBF – Big Boy's Fashion complete garment shop POS, GST billing, inventory, AI photo search, staff attendance, khata, cash drawer Z-report, and multi-device cloud ERP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

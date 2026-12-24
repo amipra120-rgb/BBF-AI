@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated store owner profile and store sync configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "storeName": { "type": "string", "description": "Store display name." },
+        "email": { "type": "string", "description": "Owner Google account email." },
+        "syncCode": { "type": "string", "description": "Unique store synchronization code." },
+        "role": { "type": "string", "enum": ["OWNER", "STAFF"], "description": "Account role." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "storeName", "email", "syncCode", "role", "createdAt", "updatedAt"]
+    },
+    "Device": {
+      "title": "Device",
+      "description": "Connected POS terminal or phone registered to the store account.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "counterName": { "type": "string" },
+        "platform": { "type": "string" },
+        "revoked": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deviceName", "counterName", "platform", "revoked", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only server-side security audit log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["OWNER", "STAFF"] },
+        "summary": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "action", "entityType", "entityId", "actorRole", "summary", "deviceName", "createdAt"]
+    },
+    "SyncRecord": {
+      "title": "SyncRecord",
+      "description": "Versioned cloud backup and multi-device sync record for any ERP entity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "version": { "type": "integer" },
+        "deleted": { "type": "boolean" },
+        "deviceName": { "type": "string" },
+        "payload": { "type": "string", "description": "Compact serialized JSON snapshot of entity fields." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "entityType", "entityId", "version", "deleted", "deviceName", "payload", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Garment inventory item mirrored for multi-device sync.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "size": { "type": "string" },
+        "color": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "gstPercent": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "stockQty": { "type": "integer" },
+        "deadStock": { "type": "boolean" },
+        "clearancePrice": { "type": "number" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "sku", "barcode", "category", "size", "color", "hsnCode", "gstPercent", "purchasePrice", "sellingPrice", "stockQty", "deadStock", "deleted", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "POS invoice or quotation record mirrored for multi-device sync.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "billType": { "type": "string" },
+        "paymentMode": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerMobile": { "type": "string" },
+        "salesmanName": { "type": "string" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "gstTotal": { "type": "number" },
+        "status": { "type": "string" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "invoiceNumber", "billType", "paymentMode", "customerName", "grandTotal", "paidAmount", "dueAmount", "gstTotal", "status", "deleted", "createdAt", "updatedAt"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Store-level synced setting entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "settingKey": { "type": "string" },
+        "settingValue": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "settingKey", "settingValue", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Store owner account profile and sync metadata."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "Device" },
+      "description": "Registered POS terminals/phones under the owner account."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Append-only immutable audit logs."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Synced garment catalog."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "Bill" },
+      "description": "Synced POS invoices and quotations."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "Setting" },
+      "description": "Synced store settings."
+    },
+    "/users/{userId}/syncRecords/{recordId}": {
+      "schema": { "$ref": "SyncRecord" },
+      "description": "Idempotent cloud backup records for all 24 local ERP tables."
+    }
+  }
+}
