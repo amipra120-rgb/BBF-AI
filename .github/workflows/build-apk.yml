@@ -52,6 +52,21 @@ jobs:
             cp .env.example .env
           fi
 
+      - name: Ensure google-services.json and fallback string
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ] && [ ! -f app/google-services.json ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+          if [ ! -f app/google-services.json ]; then
+            printf '%s\n' \
+              '<?xml version="1.0" encoding="utf-8"?>' \
+              '<resources>' \
+              '    <string name="default_web_client_id" translatable="false"></string>' \
+              '</resources>' > app/src/main/res/values/ci_google_fallback.xml
+          fi
+
       - name: Set up Gradle 9.3.1
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -77,9 +92,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="bbf-pos-v${{ github.run_number }}"
-          cp app/build/outputs/apk/debug/app-debug.apk "BBF-POS-v${{ github.run_number }}.apk"
-          gh release create "$TAG" "BBF-POS-v${{ github.run_number }}.apk" \
+          TAG="bbf-pos-v${{ github.run_number }}-${{ github.run_attempt }}"
+          APK_FILE="BBF-POS-v${{ github.run_number }}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "$APK_FILE"
+          gh release create "$TAG" "$APK_FILE" \
             --title "BBF POS (Build #${{ github.run_number }})" \
             --notes "Ready-to-install Android APK." \
             --latest
